@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Bestie 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ffccd5,#ffc2d1,#ffe5ec);
+    overflow:hidden;
+    color:#ff4d6d;
+}
+
+.page{display:none;}
+#page1{display:block;}
+
+h1,h2,p{margin:15px;}
+
+img{
+    width:260px;
+    border-radius:25px;
+    margin:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+img:hover{transform:scale(1.05);}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* popup */
+#letterPopup{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.letterBox{
+background:#fff0f5;
+padding:25px;
+border-radius:20px;
+width:80%;
+max-width:400px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+font-family:cursive;
+color:#ff4d6d;
+animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.8);}
+to{opacity:1; transform:scale(1);}
+}
+
+@keyframes float{
+to{transform:translateY(100vh);opacity:0;}
+}
+
+#forgiveBtn{animation:beat 1s infinite;}
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 background music -->
+<audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b6f62.mp3?filename=sad-piano-ambient-110624.mp3" loop></audio>
+
+<!-- 🎤 voice note -->
+<audio id="voiceNote" src="voice.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+<h1>🥺 Hey <span class="name"></span>...</h1>
+<p>I know things feel a little off between us...</p>
+<button onclick="next1()">Please read this 💔</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h2>I’m really sorry 😔</h2>
+<p><span class="name"></span> I’m really sorry 😔 I never meant to hurt you… not even a little....jo b mainee bola gusse mai sorry for that like kbhi kbhi lgta haii ki i force u to talk to me butt  yrr i love to talk to you ...ik attachment ho jati haii prr i just want ki hamm bohot achee dost bne rhee hmeshaa  💔 💔</p>
+<button onclick="next2()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h2>You’re not just a friend 💖</h2>
+<p><span class="name"></span> You’re my comfort, my safe place… my favorite person tumsee sab share krkee dil halka feel hota haii jo mai kisi ko b nhi bta skti vo tumhee btati huu tum sunte ho smjhate ho acha lgta haii  🥺🥺</p>
+<button onclick="next3()">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+<h2>💌I MISS Our late talks, random laughs… everything feels incomplete without you  i miss urr suar wala face ur voicee tumharii faltuu batee jo achhi lgti hai mujhee tumharaa chup rhnaa acha ni lgtaa....i everytime remember you sone se phlee subah uth te hii and asa lgta hai tum pass ho mere ✨ <span class="name"></span>...</h2>
+
+<img src="postcard.png" onclick="openLetter()" style="width:220px;cursor:pointer;">
+
+<p>Tap the postcard 🥺</p>
+
+<div id="letterPopup">
+<div class="letterBox">
+<h3>💌 For you I miss us 💕...</h3>
+<p id="letterText"></p>
+
+<br>
+<button onclick="closeLetter()">Close 💔</button>
+<button onclick="next4()">Next ➡️</button>
+</div>
+</div>
+</div>
+
+<!-- PAGE 5 (YOUR PHOTO) -->
+<div id="page5" class="page">
+<h2>My Favorite Photo 📸</h2>
+
+<img src="bestie.jpg">
+
+<p>This… this is my happy place 💗</p>
+
+<button onclick="next5()">Next ➡️</button>
+</div>
+
+<!-- PAGE 6 FINAL -->
+<div id="page6" class="page">
+<h1><span class="name"></span> kutte baat krrleeeee ? 🥺💖</h1>
+
+<button id="forgiveBtn" onclick="yes()">Okay 💕</button>
+<button id="noBtn" onmouseover="run()">No 😢</button>
+
+<p id="finalMsg"></p>
+</div>
+
+<script>
+
+// name
+let userName = prompt("sushiii 💖");
+document.querySelectorAll(".name").forEach(e=>e.innerHTML=userName);
+
+// music
+function playMusic(){
+bgMusic.play().catch(()=>{});
+}
+
+// navigation
+function next1(){
+page1.style.display="none";
+page2.style.display="block";
+playMusic();
+}
+function next2(){
+page2.style.display="none";
+page3.style.display="block";
+}
+function next3(){
+page3.style.display="none";
+page4.style.display="block";
+}
+function next4(){
+letterPopup.style.display="none";
+page4.style.display="none";
+page5.style.display="block";
+}
+function next5(){
+page5.style.display="none";
+page6.style.display="block";
+
+voiceNote.play(); // 🎤 voice auto play
+}
+
+// postcard
+function openLetter(){
+letterPopup.style.display="flex";
+typeLetter();
+}
+function closeLetter(){
+letterPopup.style.display="none";
+}
+
+// letter typing
+let letterMsg="yrr sach mai sorry... 🥺 tu mere liye bohot important hai 💛 please door mat jaa...";
+let k=0;
+
+function typeLetter(){
+letterText.innerHTML="";
+k=0;
+let t=setInterval(()=>{
+letterText.innerHTML+=letterMsg[k];
+k++;
+if(k>=letterMsg.length)clearInterval(t);
+},50);
+}
+
+// no button
+function run(){
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*300+"px";
+noBtn.style.top=Math.random()*300+"px";
+}
+
+// final msg
+let msg="Thank you 🥺💖 I promise I'll fix everything 💕";
+let i=0;
+
+function yes(){
+let t=setInterval(()=>{
+finalMsg.innerHTML+=msg[i];
+i++;
+if(i>=msg.length)clearInterval(t);
+},70);
+}
+
+// floating emojis
+setInterval(()=>{
+let e=document.createElement("div");
+let arr=["💖","🎀","🌸","🧸","✨","🥺"];
+e.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+e.style.position="fixed";
+e.style.left=Math.random()*100+"vw";
+e.style.top="-20px";
+e.style.fontSize="26px";
+e.style.animation="float 6s linear";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
